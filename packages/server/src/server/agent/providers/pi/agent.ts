@@ -308,7 +308,7 @@ interface PiMcpServerConfig {
   env?: Record<string, string>;
   url?: string;
   headers?: Record<string, string>;
-  toolExposure?: Record<string, "direct">;
+  exposure?: "direct";
 }
 
 // Pi's built-in MCP extension takes servers from Paseo's extension; pi-mcp-adapter replaces it
@@ -572,7 +572,7 @@ function toPiBuiltinMcpServers(
     }
     piServers[name] =
       name === PASEO_MCP_SERVER_NAME
-        ? { ...toPiMcpConfig(config), toolExposure: { speak: "direct" } }
+        ? { ...toPiMcpConfig(config), exposure: "direct" }
         : toPiMcpConfig(config);
   }
   return piServers;

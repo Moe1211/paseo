@@ -4394,9 +4394,9 @@ describe("PiRpcAgentClient", () => {
       paseo: {
         url: "http://127.0.0.1:6767/mcp/agents?callerAgentId=agent-1",
         headers: { Authorization: "Bearer token" },
-        // Pi keeps MCP tools out of the model's tool list by default, but the voice prompt tells
-        // the agent to call `speak` directly.
-        toolExposure: { speak: "direct" },
+        // Pi keeps MCP tools out of the model's tool list by default, so Paseo's tools are only
+        // reachable from codemode scripts, and not at all when Pi runs without codemode.
+        exposure: "direct",
       },
       local: { command: "node", args: ["server.js"], env: { KEY: "`${x}`" } },
     });
@@ -4427,7 +4427,7 @@ describe("PiRpcAgentClient", () => {
     expect(await readRegisteredMcpServers(actualLaunch.extensionPaths[0]!)).toEqual({
       paseo: {
         url: "http://127.0.0.1:7777/mcp/agents?callerAgentId=agent-2",
-        toolExposure: { speak: "direct" },
+        exposure: "direct",
       },
     });
   });
